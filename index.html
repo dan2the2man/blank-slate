@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9e6db">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blank Slate">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
 <title>Blank Slate | Word Cards</title>
 <style>
 *{box-sizing:border-box}
@@ -33,6 +40,7 @@ header,main{position:relative;z-index:1}
 header{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:16px clamp(16px,4vw,40px);
+  padding-top:max(16px,env(safe-area-inset-top));
   padding-left:max(clamp(16px,4vw,40px),env(safe-area-inset-left));
   padding-right:max(clamp(16px,4vw,40px),env(safe-area-inset-right));
 }
@@ -151,23 +159,48 @@ body.dealt .controls{display:flex;opacity:1;transform:none}
 .toast{font-size:13px;font-weight:700;color:var(--green)}
 
 /* dialog */
-dialog{max-width:620px;width:calc(100% - 24px);border:0;border-radius:20px;padding:26px 26px 20px;
+dialog{max-width:520px;width:calc(100% - 24px);border:0;border-radius:20px;padding:26px 26px 20px;
   background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -30px rgba(34,38,43,.6)}
 dialog::backdrop{background:rgba(20,28,25,.55)}
 dialog[open]{animation:pop 170ms var(--ease-out)}
 @keyframes pop{from{opacity:.5;transform:scale(.97)}to{opacity:1;transform:none}}
 dialog.fallback[open]{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:30;max-height:88vh;overflow:auto;box-shadow:0 0 0 100vmax rgba(20,28,25,.55)}
 dialog h2{margin:0 0 6px;font-size:22px}
-.lede{margin:0 0 16px;color:var(--ink-soft);font-size:14.5px;line-height:1.5}
-.help{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;text-align:left}
-.help h3{margin:0 0 6px;font-size:15px;font-weight:800}
-.help ul,.help ol{margin:0;padding-left:16px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
-.help li{margin:5px 0}
-.help b{color:var(--ink)}
-.help .score{font-size:13.5px;max-width:none}
+.lede{margin:0 0 18px;color:var(--ink-soft);font-size:15px;line-height:1.5}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;align-items:start}
+.step-icon{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--green);
+  background:rgba(23,102,79,.09);box-shadow:inset 0 0 0 1px rgba(23,102,79,.16)}
+.step-icon .icon{width:20px;height:20px}
+.step h3{margin:0;font-size:16px;font-weight:850;line-height:1.3;padding-top:1px}
+.step p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.examples{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--muted)}
+.ex{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.ex .cuew{font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.ex .blank{display:inline-block;width:1.7em;border-bottom:.14em solid var(--ink);transform:translateY(-.1em)}
+.ex .ans{font-style:italic;color:var(--ink-soft)}
+.ex .icon{width:14px;height:14px;align-self:center;color:var(--muted)}
+.points{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border-top:1px solid rgba(34,38,43,.1)}
+.points div{padding:8px 8px 0 0;font-size:13px;line-height:1.3;color:var(--ink-soft)}
+.points div+div{padding-left:10px;border-left:1px solid rgba(34,38,43,.1)}
+.points b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+.points .p3 b{color:var(--green)} .points .p1 b{color:var(--sand)} .points .p0 b{color:#93a09a}
+.needs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:14px 0 0;border-top:1px solid rgba(34,38,43,.12);list-style:none;font-size:14px;color:var(--ink-soft)}
+.needs li{display:inline-flex;align-items:center;gap:7px}
+.needs .icon{width:17px;height:17px;color:var(--green)}
+.needs b{color:var(--ink)}
+.keys{display:none;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.keys span{display:inline-flex;align-items:center;gap:5px}
+@media(hover:hover) and (pointer:fine){.keys{display:flex}}
 kbd{font:inherit;font-size:12px;font-weight:700;background:#eef0e6;border:1px solid #d6dbd0;border-bottom-width:2px;
   border-radius:5px;padding:1px 5px}
-.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.install-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.install-steps li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4;color:var(--ink-soft)}
+.install-steps b{color:var(--ink)}
+.install-steps .step-icon{grid-row:auto;flex:0 0 40px}
+#install{max-width:420px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.dialog-actions button{justify-content:center}
 .dialog-actions .ghost{box-shadow:inset 0 0 0 1px rgba(34,38,43,.14);padding:12px 16px;border-radius:12px;font-weight:650}
 .dialog-actions .ghost:hover{background:#f2f2e8}
 
@@ -220,15 +253,18 @@ body::after{content:"";position:fixed;inset:-8%;z-index:0;pointer-events:none;
   .cue{font-size:clamp(34px,11.5vw,52px)}
   .controls{width:100%}
   .hintline{font-size:12px}
-  .help{grid-template-columns:1fr}
-  dialog{padding:20px}
-  .dialog-actions{flex-direction:column-reverse}
-  .dialog-actions .cta{width:100%;justify-content:center}
+  dialog{padding:22px 20px 18px;max-height:calc(100dvh - 32px)}
+  .dialog-actions{display:grid;grid-template-columns:auto 1fr}
+  .dialog-actions .ghost{padding:12px 14px}
 }
 @media(orientation:landscape) and (max-height:600px){
   body:not(.presentation) .pile{width:min(100%,720px);max-width:none}
-  body:not(.presentation) .card{width:100%;aspect-ratio:auto;height:auto;min-height:calc(100dvh - 190px);max-width:none}
-  body:not(.presentation) .face{overflow:visible}
+  body:not(.presentation) header{padding-top:6px;padding-bottom:6px}
+  body:not(.presentation) main{gap:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  body:not(.presentation) .stage{gap:10px}
+  body:not(.presentation) .pile{margin-bottom:12px}
+  body:not(.presentation) .card{width:100%;aspect-ratio:auto;height:auto;min-height:max(150px,calc(100dvh - 170px));max-width:none}
+  body:not(.presentation) .hintline{display:none}
 }
 @media(max-width:360px){
   header{padding-left:10px;padding-right:10px}
@@ -242,7 +278,7 @@ body.presentation main{height:100dvh;padding:calc(56px + env(safe-area-inset-top
 body.presentation header{padding-right:max(14px,env(safe-area-inset-right))}
 body.presentation .stage{height:100%;width:100%;justify-content:center;gap:0}
 body.presentation .pile{height:calc(100dvh - 80px - env(safe-area-inset-top));width:auto;max-width:none;margin:0 auto 14px}
-body.presentation .card{height:100%;aspect-ratio:auto;width:min(calc(100vw - 132px - env(safe-area-inset-left) - env(safe-area-inset-right)),860px);max-width:none;min-height:0}
+body.presentation .card{height:100%;aspect-ratio:auto;width:min(calc(100vw - 168px - env(safe-area-inset-left) - env(safe-area-inset-right)),860px);max-width:none;min-height:0}
 body.presentation .face{padding:16px 30px;overflow:hidden}
 body.presentation .face-back{gap:10px}
 body.presentation .face-back .sub,body.presentation .face-back .score-note,body.presentation .back-meta{display:none}
@@ -277,6 +313,13 @@ body.presentation .tools.idle{opacity:0;pointer-events:none}
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.2 12H5.8"/><path d="M11.2 6.6L5.8 12l5.4 5.4"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.2 6.4 12 6.4 21.2 12 21.2 12 17.8 17.6 12 17.6 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.2 12.5l4.2 4.2 9.4-9.4"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M14.6 5.4l4 4"/><path d="M4.5 19.5l1-4.2L15.8 5a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L8.7 18.5z"/></symbol>
+  <symbol id="i-score" viewBox="0 0 24 24"><path d="M6 4.5v15"/><path d="M10 4.5v15"/><path d="M14 4.5v15"/><path d="M4 16.5L17 7.5"/><path d="M18.5 4.5v15"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 18.5a5.5 5.5 0 0 1 11 0"/><path d="M15.2 5.8a3 3 0 0 1 0 5.4"/><path d="M17 13.6a5.5 5.5 0 0 1 3.5 4.9"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6.5 3.5h8l3 3v14h-11z"/><path d="M9.5 10.5h5"/><path d="M9.5 14h5"/><path d="M9.5 17.5h3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 20.5v-16"/><path d="M5.5 5h11l-2.2 3.6 2.2 3.6h-11"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V3.5"/><path d="M8.2 7.2L12 3.5l3.8 3.7"/><path d="M8 10.5H6.5v10h11v-10H16"/></symbol>
+  <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></symbol>
   <symbol id="i-room" viewBox="0 0 24 24"><path d="M4 10V5.5h16V10"/><path d="M6.5 10v9"/><path d="M17.5 10v9"/><path d="M4 19h16"/></symbol>
 </svg>
 <header>
@@ -336,38 +379,56 @@ body.presentation .tools.idle{opacity:0;pointer-events:none}
 </main>
 <dialog id="help" aria-labelledby="helpTitle">
   <h2 id="helpTitle">How to play</h2>
-  <p class="lede">Everyone sees the same cue with one word missing. Write one word in secret, reveal together, and score by matching what exactly one other player wrote.</p>
-  <div class="help">
-    <section>
-      <h3>Set up</h3>
-      <ul><li>3 or more players.</li><li>One pen and a scrap of paper each.</li><li>Keep score on paper.</li></ul>
-    </section>
-    <section>
-      <h3>Each round</h3>
-      <ol>
-        <li>The blank sits before or after the cue word. <b>___ TEA</b> wants an answer before tea (<i>milk</i>); <b>TEA ___</b> wants one after (<i>cup</i>).</li>
-        <li>Everyone writes one word at the same time, in secret. Compound words and short phrases count.</li>
-        <li>Reveal together, score, deal the next card.</li>
-      </ol>
-    </section>
-    <section>
-      <h3>Scoring</h3>
-      <table class="score">
-        <tbody>
-          <tr class="r3"><th scope="row">+3</th><td>exactly two answers match</td></tr>
-          <tr class="r1"><th scope="row">+1</th><td>three or more match</td></tr>
-          <tr class="r0"><th scope="row">0</th><td>no match</td></tr>
-        </tbody>
-      </table>
-    </section>
-    <section>
-      <h3>Keys</h3>
-      <ul><li><kbd>Space</kbd> <kbd>→</kbd> next card</li><li><kbd>←</kbd> previous card</li><li><kbd>R</kbd> new deck · <kbd>F</kbd> full screen</li><li><kbd>M</kbd> sound · <kbd>?</kbd> this panel</li></ul>
-    </section>
+  <p class="lede">Everyone gets the same cue with one word missing. Match exactly one other player to score.</p>
+  <ol class="steps">
+    <li class="step">
+      <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-pencil"/></svg></span>
+      <h3>Write one word</h3>
+      <div>
+        <p>Fill the blank in secret. Compound words and short phrases count.</p>
+        <div class="examples">
+          <span class="ex"><span class="blank" aria-label="blank"></span><span class="cuew">TEA</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="ans">milk</span></span>
+          <span class="ex"><span class="cuew">TEA</span><span class="blank" aria-label="blank"></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="ans">cup</span></span>
+        </div>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-eye"/></svg></span>
+      <h3>Reveal together</h3>
+      <p>Pencils down, then read every answer out loud.</p>
+    </li>
+    <li class="step">
+      <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-score"/></svg></span>
+      <h3>Score on paper</h3>
+      <div class="points" role="table" aria-label="Scoring">
+        <div class="p3" role="row"><b role="cell">+3</b><span role="cell">exactly two match</span></div>
+        <div class="p1" role="row"><b role="cell">+1</b><span role="cell">three or more</span></div>
+        <div class="p0" role="row"><b role="cell">0</b><span role="cell">no match</span></div>
+      </div>
+    </li>
+  </ol>
+  <ul class="needs" aria-label="What you need">
+    <li><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span><b>3+</b> players</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Pen and paper each</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>First to <b>25</b> wins</span></li>
+  </ul>
+  <div class="keys" aria-label="Keyboard shortcuts">
+    <span><kbd>Space</kbd> next</span><span><kbd>&larr;</kbd> back</span><span><kbd>R</kbd> new deck</span><span><kbd>F</kbd> full screen</span><span><kbd>M</kbd> sound</span>
   </div>
   <div class="dialog-actions">
-    <button class="ghost" id="restart">Shuffle a new deck</button>
+    <button class="ghost" id="restart" aria-label="Shuffle a new deck"><svg class="icon"><use href="#i-shuffle"/></svg>New deck</button>
     <button class="cta" id="close" autofocus>Back to the game</button>
+  </div>
+</dialog>
+<dialog id="install" aria-labelledby="installTitle">
+  <h2 id="installTitle">Play full screen</h2>
+  <p class="lede">Safari keeps its bars on web pages. Add Blank Slate to your Home Screen and it opens edge to edge, like an app.</p>
+  <ol class="install-steps">
+    <li><span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-share"/></svg></span><span>Tap <b>Share</b> in Safari's toolbar</span></li>
+    <li><span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus-square"/></svg></span><span>Choose <b>Add to Home Screen</b>, then open it from there</span></li>
+  </ol>
+  <div class="dialog-actions">
+    <button class="cta" id="installClose" style="width:100%">Got it</button>
   </div>
 </dialog>
 <script>
@@ -548,6 +609,7 @@ function setPresentation(on,persist){
   if(persist){try{localStorage.setItem(PRES,on?'1':'0')}catch(e){}}
   clearHeaderTimer();
   if(on)scheduleHeaderFade();
+  if(typeof fitCue==='function')requestAnimationFrame(()=>requestAnimationFrame(fitCue));
 }
 roomBtn.onclick=e=>{setPresentation(!document.body.classList.contains('presentation'),true);if(e.detail)e.currentTarget.blur()};
 document.addEventListener('pointermove',()=>{toolsEl.classList.remove('idle');scheduleHeaderFade()},{passive:true});
@@ -559,9 +621,19 @@ help.addEventListener('cancel',()=>closeHelp());
 help.addEventListener('click',e=>{const r=help.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeHelp()});
 
 const canFullscreen=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
-if(!canFullscreen)fsBtn.hidden=true;
+const isStandalone=(window.matchMedia&&matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches)||navigator.standalone===true;
+const isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// iPhone Safari has no Fullscreen API for pages: the button explains Add to Home Screen instead.
+const installMode=!canFullscreen&&isIOS&&!isStandalone;
+const installDlg=$('install');
+if(!canFullscreen&&!installMode)fsBtn.hidden=true;
+if(installMode){fsBtn.setAttribute('aria-label','Play full screen');fsBtn.title='Play full screen'}
+if(typeof installDlg.showModal!=='function')installDlg.classList.add('fallback');
+$('installClose').onclick=()=>{if(installDlg.close&&!installDlg.classList.contains('fallback'))installDlg.close();else installDlg.removeAttribute('open')};
+installDlg.addEventListener('click',e=>{const r=installDlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('installClose').click()});
 fsBtn.onclick=e=>{
   if(e.detail)e.currentTarget.blur();
+  if(installMode){clearHeaderTimer();if(installDlg.showModal&&!installDlg.classList.contains('fallback'))installDlg.showModal();else installDlg.setAttribute('open','');return}
   const el=document.documentElement;
   try{
     if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
@@ -607,7 +679,7 @@ document.addEventListener('pointerdown',()=>sfx.unlock(),{once:true});
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
   sfx.unlock();
-  if(helpOpen())return;
+  if(helpOpen()||installDlg.hasAttribute('open'))return;
   const t=e.target;
   if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
   if(t&&t.closest&&t.closest('button'))return;
