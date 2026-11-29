@@ -1,0 +1,18 @@
+NOTES.md
+  h_87bea84fdb0b1d 9-16
+  h_87bea84fdb0b1d 17-23
+index.html
+  h_87bea84fdb0b1d 1-223,225-294,296-429
+  h_87bea84fdb0b1d 224,430-495
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f101b27e087fe159c6a0b2ad8bf99d51cbc99cc",
+  "prompts": {},
+  "humans": {
+    "h_87bea84fdb0b1d": {
+      "author": "danny-flete <danny@getflete.com>"
+    }
+  }
+}
