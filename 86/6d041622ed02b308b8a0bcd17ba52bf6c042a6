@@ -1,0 +1,19 @@
+index.html
+  h_994caf70f8cf79 7-13,43,162,169-194,197-203,256-258,262-267,281,316-322,382-416,419,423-433,612,624-633,636,682
+manifest.webmanifest
+  h_994caf70f8cf79 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "866d041622ed02b308b8a0bcd17ba52bf6c042a6",
+  "prompts": {},
+  "humans": {
+    "h_87bea84fdb0b1d": {
+      "author": "danny-flete <danny@getflete.com>"
+    },
+    "h_994caf70f8cf79": {
+      "author": "Daniel M. O'Halloran <mail@dohalloran.com>"
+    }
+  }
+}
