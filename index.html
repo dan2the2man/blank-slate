@@ -111,17 +111,17 @@ main{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify
 .back-meta{margin:0;padding-top:2px;font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 
 /* card face = the cue */
-.face-front{justify-content:center;align-items:center;gap:clamp(14px,2.6vh,22px);text-align:center;container-type:inline-size}
+.face-front{justify-content:center;align-items:center;gap:clamp(14px,2.6vh,22px);text-align:center;container-type:inline-size;transition:padding-bottom 160ms var(--ease-out)}
+.face-front.revealed{padding-bottom:calc(clamp(16px,2.6vw,26px) + 58px)}
 .index{position:absolute;top:clamp(14px,2.2vw,20px);right:clamp(16px,2.6vw,24px);
   display:flex;align-items:center;gap:6px;font-size:14px;letter-spacing:.08em;color:var(--muted);
   font-variant-numeric:tabular-nums}
 .index .icon{width:14px;height:14px;opacity:.6}
 .cue{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:clamp(6px,1.4vw,14px);
   width:fit-content;margin:0 auto;font-weight:900;font-size:clamp(34px,9.4vw,104px);letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
-.slot{display:inline-block;width:1.5em;height:0;position:relative;flex:0 0 auto}
-.slot::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.075em;
-  background:repeating-linear-gradient(90deg,var(--ink) 0 .26em,transparent .26em .44em);
-  opacity:.85;transform:rotate(-.3deg)}
+.slot{display:inline-block;width:1.7em;height:0;position:relative;flex:0 0 auto}
+.slot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.07em;border-radius:.01em;
+  background:var(--ink);opacity:.8;transform:rotate(-.35deg)}
 .reveal{position:absolute;left:0;right:0;bottom:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:6px;align-items:center}
 .reveal[hidden]{display:none}
 .reveal-line{margin:0;font-size:clamp(13px,1.6vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:800}
@@ -205,7 +205,7 @@ body::after{content:"";position:fixed;inset:-8%;z-index:0;pointer-events:none;
   .brand .mark{width:24px;height:24px}
   main{padding:0 14px calc(16px + env(safe-area-inset-bottom));gap:16px}
   .stage{gap:16px}
-  .card{height:min(52vh,470px);border-radius:18px}
+  .card{height:min(46vh,440px);border-radius:18px}
   .face{padding:20px 18px;border-radius:18px}
   .back-rule{inset:8px;border-radius:12px}
   .face-back{gap:12px}
@@ -444,11 +444,14 @@ function render(){
 }
 function fitCue(){
   const face=$('play'),cue=$('cue');
-  const avail=face.clientWidth-parseFloat(getComputedStyle(face).paddingLeft)*2;
+  const cs=getComputedStyle(face);
+  const avail=face.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   if(!avail||avail<80)return;
   cue.style.fontSize='100px';
-  const natural=cue.scrollWidth||1;
-  const size=Math.max(34,Math.min(180,Math.floor(100*avail/natural)));
+  cue.style.width='max-content';
+  const natural=cue.getBoundingClientRect().width||1;
+  cue.style.width='';
+  const size=Math.max(30,Math.min(180,Math.floor(100*avail/natural*0.9)));
   cue.style.fontSize=size+'px';
 }
 let fitTimer;
@@ -456,10 +459,11 @@ window.addEventListener('resize',()=>{clearTimeout(fitTimer);fitTimer=setTimeout
 function note(msg){const n=$('note');n.textContent=msg;n.hidden=false;clearTimeout(noteTimer);noteTimer=setTimeout(()=>{n.hidden=true},2800)}
 function pulse(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener('animationend',()=>el.classList.remove(cls),{once:true})}
 function paintPhase(){
-  const revealEl=$('reveal'),label=$('nextLabel'),icon=$('nextIcon');
+  const revealEl=$('reveal'),label=$('nextLabel'),icon=$('nextIcon'),face=$('play');
   if(!revealEl)return;
   const writing=phase==='write';
   revealEl.hidden=!writing?false:true;
+  if(face)face.classList.toggle('revealed',!writing);
   label.textContent=writing?'Reveal':'Next card';
   icon.firstElementChild.setAttribute('href',writing?'#i-eye':'#i-arrow-right');
   const st=$('status');
