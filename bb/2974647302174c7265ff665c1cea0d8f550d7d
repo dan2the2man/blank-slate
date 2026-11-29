@@ -1,0 +1,17 @@
+index.html
+  h_994caf70f8cf79 72-73,76,119,121-130,201,263,307-310,316,365,408,438,440,450,457-472
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb2974647302174c7265ff665c1cea0d8f550d7d",
+  "prompts": {},
+  "humans": {
+    "h_87bea84fdb0b1d": {
+      "author": "danny-flete <danny@getflete.com>"
+    },
+    "h_994caf70f8cf79": {
+      "author": "Daniel M. O'Halloran <mail@dohalloran.com>"
+    }
+  }
+}
