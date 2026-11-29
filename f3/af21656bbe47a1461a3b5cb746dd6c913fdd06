@@ -1,0 +1,20 @@
+NOTES.md
+  h_87bea84fdb0b1d 9-23
+index.html
+  h_87bea84fdb0b1d 1-90,94-96,98-119,121-294,296-302,304-307,309-429
+  h_994caf70f8cf79 91-93,97,120,303,308,430-495
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f3af21656bbe47a1461a3b5cb746dd6c913fdd06",
+  "prompts": {},
+  "humans": {
+    "h_87bea84fdb0b1d": {
+      "author": "danny-flete <danny@getflete.com>"
+    },
+    "h_994caf70f8cf79": {
+      "author": "Daniel M. O'Halloran <mail@dohalloran.com>"
+    }
+  }
+}
