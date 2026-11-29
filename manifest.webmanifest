@@ -2,16 +2,16 @@
   "name": "Blank Slate",
   "short_name": "Blank Slate",
   "description": "One word each. No talking. A 317-card word game for 3+ players.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "https://blank-slate-taupe.vercel.app/",
+  "scope": "https://blank-slate-taupe.vercel.app/",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
   "background_color": "#e9e6db",
   "theme_color": "#e9e6db",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "https://blank-slate-taupe.vercel.app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://blank-slate-taupe.vercel.app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "https://blank-slate-taupe.vercel.app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
