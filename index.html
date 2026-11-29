@@ -1,10 +1,495 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blank Slate | Word Cards</title><style>
-*{box-sizing:border-box} :root{color-scheme:light;--ink:#23282e;--muted:#68716e;--accent:#186b55;--paper:#fffef9}body{margin:0;background:#eaece6;color:var(--ink);font-family:system-ui,-apple-system,sans-serif;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(20px,5vw,64px)}.brand{font-size:19px;font-weight:900;letter-spacing:.12em}.brand span{color:var(--accent)}button{font:inherit;cursor:pointer;border:1px solid #c2c9c1;border-radius:12px;padding:12px 18px;background:var(--paper);color:var(--ink);font-weight:650}button:hover{border-color:var(--accent)}button:focus-visible{outline:3px solid #63b99d;outline-offset:3px}button:disabled{opacity:.35;cursor:default}main{display:grid;place-items:center;padding:12px 20px 24px}.stage{width:min(100%,1000px);text-align:center}.card{background:var(--paper);border:2px solid #d0d5ca;border-radius:28px;min-height:clamp(290px,48vh,540px);display:grid;grid-template-rows:auto 1fr auto;align-items:center;padding:clamp(22px,5vw,50px);box-shadow:0 8px 0 #d7dcd2}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.2em;font-size:13px}.cue{display:flex;align-items:baseline;justify-content:center;gap:clamp(12px,3vw,35px);font-weight:900;font-size:clamp(32px,8.2vw,105px);letter-spacing:-.045em;line-height:1.2;white-space:nowrap}.blank{display:inline-block;width:2.35em;border-bottom:.075em solid currentColor;flex-shrink:0}.hint{color:var(--muted);font-size:clamp(14px,2vw,19px)}.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:32px}.primary{background:var(--accent);border-color:var(--accent);color:white;min-width:190px;padding:16px 24px}.primary:hover{background:#125240}.status{margin-top:16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}footer{justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13px}footer b{color:var(--ink)}.divider{opacity:.5}dialog{max-width:440px;width:calc(100% - 32px);border:1px solid #c2c9c1;border-radius:20px;padding:28px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#15221d80}dialog h2{margin-top:0}dialog li{margin:10px 0}dialog button{margin-top:8px}@media(max-width:560px){header{padding:16px}.brand{font-size:15px}header button{padding:9px 12px;font-size:12px}.card{padding:22px 12px}.cue{font-size:clamp(25px,8vw,44px);gap:12px}.controls{margin-top:24px}.primary{min-width:145px}footer{gap:8px;padding:15px}.hint{font-size:14px}}@media(prefers-reduced-motion:no-preference){.card{animation:appear .18s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
-</style></head><body><header><div class="brand">BLANK<span> SLATE</span></div><div><button id="rules">How to play</button> <button id="full" title="Toggle fullscreen">Full screen</button></div></header><main><section class="stage"><div class="card"><div class="eyebrow" id="round">ROUND 01</div><div class="cue" id="cue" aria-live="polite"></div><div class="hint">Write one word on your paper. Try to match exactly one other player.</div></div><div class="controls"><button id="back" aria-label="Previous card">← Back</button><button class="primary" id="next">Next card →</button></div><div class="status" id="status"></div></section></main><footer><span><b>+3</b> Exactly two match</span><span class="divider">·</span><span><b>+1</b> Three or more match</span><span class="divider">·</span><span><b>0</b> No match</span><span class="divider">·</span><span>First to <b>25</b> wins</span></footer><dialog id="help"><h2>How to play</h2><ol><li>Everyone secretly writes one word to complete the cue. Compound words and two-word phrases both count.</li><li>Reveal your answers together.</li><li>Exactly two matching answers: 3 points each. Three or more: 1 point each. No match: 0 points.</li><li>Keep score on paper. First to 25 wins.</li></ol><p>Space or → draws the next card. ← goes back. The deck is shuffled with no repeated cards.</p><button id="restart">Shuffle & start over</button> <button id="close">Got it</button></dialog><script>
-const before=`apple air baby back ball beach bed bee bell bird black blue boat book bread break bus cake camp car card cat cheese chicken city clock cloud coffee cold country cup day dinner dog door down drive dust earth eye face fall family farm fire fish floor flower food foot free friend fruit garden glass gold green ground hair hand head heart high home horse house ice iron key king lake land light line long love lunch mail man map market meat milk moon morning mountain music night north paper park party phone pie pink pizza plane plant play pool power rain red river road rock room rose round sea seed ship shoe shop side sky sleep snow soap sound star stone street summer sun table tea team time tree truck wall water wave way white wind winter wood work world yard`.split(' ');
-const after=`ace age air apple bag ball band bank bar base bath bell birch board boat book bottle bowl box bread brush cake call camp card case chair change chest class cleaner clock club coat cup dish door dream drop dust end face fall fan field fire fish floor flower fly food foot fork frame game garden gate glass gold grass ground guard hand head heart hill hole home hook house jam key land leaf light line lock luck man map mark match meal milk mind money moon mouse music name net night note oil oven pants paper park party pass path pen phone pie pin place plate play pocket point pool pot power press race rain ring road rock roll room rose run salt school screen sea seat set ship shop shot side sign skin snow sock song sound space spring stand star stick stone stop store storm street suit sun table tail tank tape tea time toast top town track tree trip truck turn wall watch water wave wheel wind wire wood work yard`.split(' ');
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaece6">
+<title>Blank Slate | Word Cards</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#23282e;--muted:#6b7571;--accent:#186b55;--accent-deep:#125240;--sand:#a8762a;--paper:#fffef9;--line:#c9cfc4;--tint:#eef1e9;
+--ease-out:cubic-bezier(.23,1,.32,1)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#eaece6;color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+background:
+ radial-gradient(820px 480px at 12% -8%,rgba(24,107,85,.16),transparent 68%),
+ radial-gradient(700px 420px at 96% 4%,rgba(192,146,58,.15),transparent 70%),
+ radial-gradient(900px 620px at 50% 118%,rgba(24,107,85,.10),transparent 68%);}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+background-image:radial-gradient(#ccd2c6 1.4px,transparent 1.4px);background-size:26px 26px}
+header,main,footer{position:relative;z-index:1}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px clamp(20px,5vw,56px);
+padding-left:max(clamp(20px,5vw,56px),env(safe-area-inset-left));padding-right:max(clamp(20px,5vw,56px),env(safe-area-inset-right))}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;letter-spacing:.12em}
+.brand span{color:var(--accent)}
+.brand .icon{color:var(--accent);width:22px;height:22px}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 16px;min-height:44px;
+background:var(--paper);color:var(--ink);font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+transition:border-color 150ms ease,background-color 150ms ease,color 150ms ease,transform 150ms var(--ease-out)}
+button:hover{border-color:var(--accent)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #63b99d;outline-offset:3px}
+button:disabled{cursor:default;transform:none;opacity:1;border-color:transparent;background:transparent;color:#9aa39f;box-shadow:none}
+button:disabled .icon{opacity:.55}
+.nav button{padding:9px 12px;font-size:14px;font-weight:700;background:transparent;border-color:transparent;color:var(--muted)}
+.nav button:hover{border-color:var(--line);color:var(--ink)}
+.icon{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon.lg{width:20px;height:20px}
+main{display:grid;place-items:center;padding:8px 20px calc(24px + env(safe-area-inset-bottom))}
+.stage{width:min(100%,940px);text-align:center}
+.stage:focus{outline:none}
+.deck{position:relative}
+.deck-card{position:absolute;border-radius:24px;background:#fbfaf2;border:2px solid #dde0d6}
+.deck-card.d1{left:7px;right:7px;top:7px;bottom:-7px}
+.deck-card.d2{left:14px;right:14px;top:14px;bottom:-14px;background:#f8f7ef;opacity:.95}
+.card{position:relative;width:100%;background:var(--paper);border:2px solid #d0d5ca;border-radius:26px;
+min-height:clamp(300px,44vh,470px);display:flex;padding:clamp(24px,4.4vw,44px);box-shadow:0 6px 0 #dfe3da}
+#play{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(16px,2.4vh,26px);width:100%}
+.card.intro-mode .round{display:none}
+.card.intro-mode{min-height:auto;justify-content:center}
+#intro{max-width:640px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:clamp(18px,2.4vh,26px);text-align:left}
+.round{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.round .icon{width:15px;height:15px;opacity:.75}
+.cue{display:flex;align-items:baseline;justify-content:center;gap:clamp(10px,2.2vw,30px);font-weight:900;
+font-size:clamp(32px,8.2vw,104px);letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
+.blank{display:inline-block;width:2.25em;height:0;flex-shrink:0;position:relative}
+.blank::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.145em;border-radius:.06em;background:currentColor;transform:rotate(-.6deg)}
+.hint{display:inline-flex;align-items:flex-start;justify-content:center;gap:8px;color:var(--muted);font-size:clamp(14px,1.9vw,17px)}
+.hint .icon{width:17px;height:17px;opacity:.8;margin-top:2px}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:30px}
+.stage.intro .controls{visibility:hidden}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;min-width:186px;padding:14px 22px;font-weight:700}
+.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.status{margin-top:10px;font-size:13.5px;color:var(--muted);min-height:1.1em;letter-spacing:.02em}
+.note{margin-top:8px;font-size:14px;font-weight:750;color:var(--accent);letter-spacing:.02em}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.kbd{display:none}
+@media(hover:hover) and (pointer:fine){.kbd{display:inline}}
+footer{justify-content:center;flex-wrap:wrap;gap:9px 14px;color:var(--muted);font-size:14.5px}
+footer .legend{display:inline-flex;align-items:center;gap:7px}
+footer b{color:var(--ink);font-variant-numeric:tabular-nums}
+footer .s3 b{color:var(--accent)}
+footer .s1 b{color:var(--sand)}
+footer .s0 b{color:var(--muted)}
+.pip{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+.s3 .pip{background:var(--accent);opacity:.9}
+.s1 .pip{background:var(--sand);opacity:.9}
+.s0 .pip{background:#9aa39f}
+.divider{opacity:.35}
+/* intro */
+.lead{margin:0;font-size:clamp(25px,3.6vw,37px);font-weight:900;letter-spacing:-.03em;line-height:1.08;max-width:24ch}
+.sub{margin:0;max-width:52ch;color:var(--muted);font-size:clamp(14px,1.7vw,16.5px);line-height:1.5}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,26px);text-align:left}
+.steps li{display:grid;gap:10px;align-content:start}
+.step-icon{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center}
+.step-icon .icon{width:18px;height:18px;stroke-width:1.9}
+.steps b{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.steps span{font-size:14px;line-height:1.45;color:var(--muted)}
+.needs{display:flex;align-items:center;gap:9px;margin:6px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:.01em}
+.needs .icon{width:16px;height:16px;opacity:.75}
+#deal{align-self:flex-start;margin-top:4px}
+/* dialog */
+dialog{max-width:620px;width:calc(100% - 28px);border:1px solid var(--line);border-radius:22px;padding:26px 28px 22px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#15221d99}
+dialog[open]{color:var(--ink)}
+dialog.fallback[open]{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:30;max-height:88vh;overflow:auto;box-shadow:0 0 0 100vmax #15221d99}
+dialog[open]{animation:dialogIn 170ms var(--ease-out)}
+@keyframes dialogIn{from{opacity:.4;transform:scale(.97)}to{opacity:1;transform:none}}
+dialog h2{margin:0 0 8px;font-size:23px;display:flex;align-items:center;gap:10px}
+dialog h2 .icon{width:20px;height:20px;color:var(--accent)}
+.lede{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.5}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;text-align:left}
+.help-grid h3{margin:0 0 8px;font-size:15px;font-weight:750;letter-spacing:0;color:var(--ink);display:flex;align-items:center;gap:8px}
+.help-grid h3 .icon{width:15px;height:15px}
+.help-grid ul,.help-grid ol{margin:0;padding-left:17px;font-size:14.5px;line-height:1.5;color:#3a424a}
+.help-grid li{margin:5px 0}
+.help-grid b{color:var(--ink)}
+.scorelist{list-style:none;padding-left:0!important}
+.scorelist li{display:flex;align-items:baseline;gap:8px}
+kbd{font:inherit;font-size:12.5px;font-weight:750;background:var(--tint);border:1px solid #d6dbd1;border-bottom-width:2px;border-radius:6px;padding:1px 6px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+/* motion */
+.card.deal-in{animation:dealIn 260ms var(--ease-out)}
+@keyframes dealIn{from{opacity:.45;transform:translateY(7px) rotate(-.4deg)}to{opacity:1;transform:none}}
+.deck.riffle .card{animation:riffleCard 320ms var(--ease-out)}
+.deck.riffle .d1{animation:fan1 340ms var(--ease-out)}
+.deck.riffle .d2{animation:fan2 340ms var(--ease-out)}
+@keyframes riffleCard{0%{transform:rotate(.8deg) scale(.988);opacity:.72}60%{transform:rotate(-.25deg) scale(1.003)}100%{transform:none;opacity:1}}
+@keyframes fan1{0%{transform:rotate(-2.2deg) translate(-10px,-3px)}100%{transform:rotate(0) translate(0,0)}}
+@keyframes fan2{0%{transform:rotate(2.4deg) translate(12px,6px)}100%{transform:rotate(0) translate(0,0)}}
+.note:not([hidden]){animation:noteIn 180ms var(--ease-out)}
+@keyframes noteIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(max-width:420px){
+  .cue{font-size:clamp(24px,8.4vw,38px);gap:8px}
+}
+@media(max-width:620px){
+  body{grid-template-rows:auto 1fr auto}
+  header{padding:12px 14px;align-items:center}
+  .brand{font-size:14px}
+  .brand .icon{width:19px;height:19px}
+  .nav{gap:2px;flex-wrap:nowrap}
+  .nav button{padding:10px;min-width:44px}
+  .nav button span{display:none}
+  .nav .icon{width:20px;height:20px}
+  #full{display:none}
+  main{padding:18px 16px 0}
+  footer{align-self:end;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;gap:9px 20px;padding:15px 16px calc(16px + env(safe-area-inset-bottom));font-size:13.5px}
+  footer .divider{display:none}
+  body.playing footer{display:none}
+  .deck-card{display:none}
+  .card{min-height:clamp(260px,34vh,360px);padding:34px 18px 28px;border-radius:22px}
+  .card.intro-mode{min-height:auto}
+  .card.intro-mode{padding:26px 18px}
+  #intro{gap:22px}
+  .card.intro-mode{padding:30px 20px}
+  .lead{font-size:27px}
+  .lead{font-size:25px;max-width:none}
+  .sub{display:none}
+  .steps{grid-template-columns:1fr;gap:16px}
+  .steps li{grid-template-columns:36px 1fr;align-items:center;gap:12px}
+  .steps li .txt{display:block}
+  .cue{font-size:clamp(30px,9.4vw,44px);gap:10px}
+  .controls{margin-top:18px;gap:10px}
+  #back{flex:0 0 auto;min-width:86px;padding:13px 12px}
+  #next{flex:1 1 auto;min-width:0}
+  .status{display:none}
+  #deal{width:100%;align-self:stretch;justify-content:center}
+  .help-grid{grid-template-columns:1fr}
+  dialog{padding:20px}
+  .dialog-actions{flex-direction:column-reverse}
+  .dialog-actions .primary{width:100%}
+}
+@media(max-height:520px){
+  header,footer{padding-top:8px;padding-bottom:8px}
+  .card{min-height:180px;padding:14px}
+  .cue{font-size:clamp(24px,6vh,60px)}
+  main{padding-top:4px}
+  .controls{margin-top:10px}
+  .lead{font-size:20px}
+  .steps{gap:10px}
+  .steps span{display:none}
+  footer{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-deck" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="14" rx="2"/><path d="M4.5 7.5v9A3 3 0 0 0 7.5 19.5h6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4.2L19 9.2a2.9 2.9 0 0 0-4.1-4.1L4 15.8V20Z"/><path d="M14.4 5.6l4 4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.4c-.7.3-1.1.9-1.1 1.6v.3"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.6h2.8L11 6.4v11.2L6.8 14.4H4z"/><path d="M14.6 9.3a3.8 3.8 0 0 1 0 5.4"/><path d="M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.6h2.8L11 6.4v11.2L6.8 14.4H4z"/><path d="M15 9.5l5 5"/><path d="M20 9.5l-5 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4.6h4.6"/><path d="M15.4 4.6H20V9"/><path d="M20 15v4.4h-4.6"/><path d="M8.6 19.4H4V15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="M13 6.5l5.5 5.5L13 17.5"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-14"/><path d="M11 6.5L5.5 12 11 17.5"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.2l2.4 3.4"/><path d="M4 17h3.2l8.4-10"/><path d="M13.4 15.6L15.6 18H20"/><path d="M17.4 5.9L20 8.4l-2.6 2.5"/><path d="M17.4 15.6L20 18l-2.6 2.5"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 6.2a3 3 0 0 1 0 5.6"/><path d="M17.5 14.9c2 .5 3.5 2.3 3.5 4.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 7.2"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg class="icon"><use href="#i-deck"/></svg>BLANK<span>&nbsp;SLATE</span></div>
+  <div class="nav">
+    <button id="sound" aria-label="Sound" aria-pressed="true" title="Sound is on · press M to mute"><svg class="icon"><use href="#i-sound-on" id="soundIcon"/></svg><span>Sound</span></button>
+    <button id="rules" aria-label="How to play"><svg class="icon"><use href="#i-question"/></svg><span>How to play</span></button>
+    <button id="full" title="Toggle full screen (F)"><svg class="icon"><use href="#i-expand"/></svg><span id="fullLabel">Full screen</span></button>
+  </div>
+</header>
+<main>
+  <section class="stage" id="stage" tabindex="-1">
+    <div class="deck" id="deck">
+      <div class="deck-card d1" aria-hidden="true"></div>
+      <div class="deck-card d2" aria-hidden="true"></div>
+      <div class="card" id="card">
+        <div class="round" id="roundWrap"><svg class="icon"><use href="#i-deck"/></svg><span id="round">1 / 317</span></div>
+        <div id="intro" hidden>
+          <h1 class="lead">One word each. No talking.</h1>
+          <p class="sub">Everyone reads the same cue with a blank, writes an answer in secret, then compares. You score for matching exactly one other person.</p>
+          <ol class="steps">
+            <li><span class="step-icon"><svg class="icon"><use href="#i-pencil"/></svg></span><span class="txt"><b>Write</b><span>One word on your paper, in secret.</span></span></li>
+            <li><span class="step-icon"><svg class="icon"><use href="#i-eye"/></svg></span><span class="txt"><b>Reveal</b><span>Everyone shows their word together.</span></span></li>
+            <li><span class="step-icon"><svg class="icon"><use href="#i-plus"/></svg></span><span class="txt"><b>Score</b><span>Then deal the next card.</span></span></li>
+          </ol>
+          <p class="needs"><svg class="icon"><use href="#i-people"/></svg>3 or more players · pen and paper each</p>
+          <button class="primary" id="deal">Deal the first card<svg class="icon"><use href="#i-arrow-right"/></svg></button>
+        </div>
+        <div id="play" aria-live="polite">
+          <div class="cue" id="cue"></div>
+          <div class="hint"><svg class="icon"><use href="#i-pencil"/></svg><span id="hint">Write one word that goes before the cue.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="back" aria-label="Previous card"><svg class="icon"><use href="#i-arrow-left"/></svg><span>Back</span></button>
+      <button class="primary" id="next"><span id="nextLabel">Next card</span><svg class="icon" id="nextIcon"><use href="#i-arrow-right"/></svg></button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="note" id="note" role="status" hidden></div>
+  </section>
+</main>
+<footer>
+  <span class="legend s3"><span class="pip"></span><b>+3</b> exactly two match</span>
+  <span class="divider">·</span>
+  <span class="legend s1"><span class="pip"></span><b>+1</b> three or more match</span>
+  <span class="divider">·</span>
+  <span class="legend s0"><span class="pip"></span><b>0</b> no match</span>
+  <span class="divider">·</span>
+  <span class="legend win"><b>25</b> wins the game</span>
+</footer>
+<dialog id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle"><svg class="icon"><use href="#i-question"/></svg>How to play</h2>
+  <p class="lede">Everyone sees the same cue with one word missing. Write one word in secret, reveal together, and score by matching what exactly one other player wrote.</p>
+  <div class="help-grid">
+    <section>
+      <h3><svg class="icon"><use href="#i-people"/></svg>Set up</h3>
+      <ul>
+        <li>3 or more players.</li>
+        <li>One pen and a scrap of paper each.</li>
+        <li>Keep score on paper. First to <b>25</b> wins.</li>
+      </ul>
+    </section>
+    <section>
+      <h3><svg class="icon"><use href="#i-deck"/></svg>Each round</h3>
+      <ol>
+        <li>The blank can sit before or after the cue word.</li>
+        <li>Everyone writes one word at the same time, in secret. Compound words and short phrases count.</li>
+        <li>Reveal together, score, then deal the next card.</li>
+      </ol>
+    </section>
+    <section>
+      <h3><svg class="icon"><use href="#i-plus"/></svg>Scoring</h3>
+      <ul class="scorelist">
+        <li><b>+3</b> exactly two answers match</li>
+        <li><b>+1</b> three or more match</li>
+        <li><b>0</b> no match</li>
+      </ul>
+    </section>
+    <section>
+      <h3><svg class="icon"><use href="#i-check"/></svg>Keys</h3>
+      <ul>
+        <li><kbd>Space</kbd> <kbd>→</kbd> next card</li>
+        <li><kbd>←</kbd> previous card</li>
+        <li><kbd>R</kbd> new deck · <kbd>F</kbd> full screen</li>
+        <li><kbd>M</kbd> sound · <kbd>?</kbd> this panel</li>
+      </ul>
+    </section>
+  </div>
+  <div class="dialog-actions">
+    <button id="restart"><svg class="icon"><use href="#i-shuffle"/></svg><span>Shuffle a new deck</span></button>
+    <button class="primary" id="close" autofocus>Back to the game</button>
+  </div>
+</dialog>
+<script>
+const before=`apple air baby back ball beach bed bee bell bird black blue boat book bread break bus cake camp car card cat cheese chicken city clock cloud coffee cold country cup day dinner dog door down drive dust earth eye face fall family farm fire fish floor flower food foot free friend fruit garden glass gold green ground hair hand head heart high home horse house ice iron key king lake land light line long love lunch mail man map market meat milk moon morning mountain music night north paper park party phone pie pink pizza plane plant play pool power rain red river road rock room rose round sea seed ship shoe shop side sky sleep snow soap sound star stone street summer sun table tea team time tree truck wall water wave way white wind winter wood work world yard`.split(" ");
+const after=`ace age air apple bag ball band bank bar base bath bell birch board boat book bottle bowl box bread brush cake call camp card case chair change chest class cleaner clock club coat cup dish door dream drop dust end face fall fan field fire fish floor flower fly food foot fork frame game garden gate glass gold grass ground guard hand head heart hill hole home hook house jam key land leaf light line lock luck man map mark match meal milk mind money moon mouse music name net night note oil oven pants paper park party pass path pen phone pie pin place plate play pocket point pool pot power press race rain ring road rock roll room rose run salt school screen sea seat set ship shop shot side sign skin snow sock song sound space spring stand star stick stone stop store storm street suit sun table tail tank tape tea time toast top town track tree trip truck turn wall watch water wave wheel wind wire wood work yard`.split(" ");
 const original=[...before.map(w=>({w,side:0})),...after.map(w=>({w,side:1}))];
-let deck=[],index=0;const $=id=>document.getElementById(id);function shuffle(){deck=original.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}index=0;render()}
-function render(){const {w,side}=deck[index];const word=document.createElement('span');word.textContent=w.toUpperCase();const blank=document.createElement('span');blank.className='blank';blank.setAttribute('aria-label','blank');$('cue').replaceChildren(...(side?[blank,word]:[word,blank]));$('round').textContent='ROUND '+String(index+1).padStart(2,'0');$('status').textContent=`Card ${index+1} of ${deck.length} · Space to advance`;$('back').disabled=index===0;$('next').textContent=index===deck.length-1?'Reshuffle ↻':'Next card →'}
-function next(){if(index===deck.length-1)shuffle();else{index++;render()}}function back(){if(index>0){index--;render()}}$('next').onclick=next;$('back').onclick=back;$('rules').onclick=()=>$('help').showModal();$('close').onclick=()=>$('help').close();$('restart').onclick=()=>{shuffle();$('help').close()};$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});document.addEventListener('keydown',e=>{if($('help').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'||(e.code==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(!e.repeat)next()}else if(e.key==='ArrowLeft'){e.preventDefault();if(!e.repeat)back()}});shuffle();
-</script></body></html>
+const $=id=>document.getElementById(id);
+const stage=$('stage'),card=$('card'),deckEl=$('deck'),help=$('help'),nextBtn=$('next'),backBtn=$('back'),fsBtn=$('full'),soundBtn=$('sound'),noteEl=$('note'),cueEl=$('cue');
+const SEEN='blank-slate.seen-intro',MUTED='blank-slate.muted';
+let deck=[],index=0,noteTimer;
+
+const sfx=(()=>{
+  let ctx=null,master=null,muted=false;
+  try{muted=localStorage.getItem(MUTED)==='1'}catch(e){}
+  function ready(){
+    if(!ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      ctx=new AC();
+      master=ctx.createGain();
+      master.gain.value=muted?0:0.075;
+      master.connect(ctx.destination);
+    }
+    if(ctx.state==='suspended')ctx.resume();
+    return ctx;
+  }
+  function blip(freq,dur,gain,type,glide){
+    const c=ready();if(!c||muted)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type=type||'triangle';
+    o.frequency.setValueAtTime(freq,t);
+    if(glide)o.frequency.exponentialRampToValueAtTime(freq*glide,t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(gain,t+0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(master);
+    o.start(t);o.stop(t+dur+0.02);
+  }
+  function paper(dur,gain,hp){
+    const c=ready();if(!c||muted)return;
+    const t=c.currentTime,n=Math.max(1,Math.floor(c.sampleRate*dur));
+    const buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+    const src=c.createBufferSource();src.buffer=buf;
+    const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||1600;
+    const g=c.createGain();g.gain.value=gain||0.09;
+    src.connect(f);f.connect(g);g.connect(master);
+    src.start(t);src.stop(t+dur);
+  }
+  return {
+    get muted(){return muted},
+    unlock(){if(!muted)ready()},
+    setMuted(v){
+      muted=v;
+      try{localStorage.setItem(MUTED,v?'1':'0')}catch(e){}
+      if(master){const c=ready();master.gain.setTargetAtTime(muted?0:0.075,c.currentTime,0.02)}
+      if(!muted)blip(523,0.05,0.25,'triangle',1.1);
+    },
+    advance(){blip(392,0.05,0.28,'triangle',0.78);paper(0.03,0.05,2600)},
+    back(){blip(294,0.055,0.24,'triangle',0.8)},
+    riffle(){const c=ready();if(!c||muted)return;for(let i=0;i<7;i++)setTimeout(()=>paper(0.028,0.085-(i*0.006),1400+i*180),i*38)},
+    chime(){blip(659.25,0.16,0.13,'sine');setTimeout(()=>blip(987.77,0.2,0.1,'sine'),110);paper(0.04,0.05,3200)}
+  };
+})();
+
+function shuffle(){
+  deck=original.slice();
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  index=0;
+}
+function render(){
+  const {w,side}=deck[index];
+  const word=document.createElement('span');word.className='word';word.textContent=w.toUpperCase();
+  const blank=document.createElement('span');blank.className='blank';
+  const blankText=document.createElement('span');blankText.className='sr';blankText.textContent='blank';blank.appendChild(blankText);
+  cueEl.replaceChildren(...(side?[blank,word]:[word,blank]));
+  $('round').textContent=(index+1)+' / '+deck.length;
+  $('hint').textContent=side?'Write one word that goes before the cue.':'Write one word that goes after the cue.';
+  const lastCard=index===deck.length-1;
+  $('nextLabel').textContent=lastCard?'Shuffle a deck':'Next card';
+  $('nextIcon').firstElementChild.setAttribute('href',lastCard?'#i-shuffle':'#i-arrow-right');
+  backBtn.disabled=index===0;
+  $('status').innerHTML='<span class="kbd">'+(lastCard?'Space shuffles a new deck':'Space or → for the next card')+'</span>';
+}
+function note(msg){
+  noteEl.textContent=msg;noteEl.hidden=false;
+  clearTimeout(noteTimer);
+  noteTimer=setTimeout(()=>{noteEl.hidden=true},2800);
+}
+function pulse(cls){
+  deckEl.classList.remove(cls);
+  void deckEl.offsetWidth;
+  deckEl.classList.add(cls);
+  deckEl.addEventListener('animationend',()=>deckEl.classList.remove(cls),{once:true});
+}
+function advance(){
+  if(index<deck.length-1){index++;render();sfx.advance()}
+  else reshuffle('Deck finished · 317 fresh cards shuffled');
+}
+function retreat(){if(index>0){index--;render();sfx.back()}}
+function reshuffle(msg){
+  shuffle();render();
+  pulse('riffle');
+  sfx.riffle();
+  setTimeout(()=>sfx.chime(),260);
+  note(msg||'New deck shuffled');
+}
+function startGame(){
+  try{localStorage.setItem(SEEN,'1')}catch(e){}
+  card.classList.remove('intro-mode');stage.classList.remove('intro');document.body.classList.add('playing');
+  $('intro').hidden=true;$('play').hidden=false;
+  nextBtn.disabled=false;backBtn.disabled=false;
+  if(!deck.length)shuffle();
+  render();
+  card.classList.remove('deal-in');
+  void card.offsetWidth;
+  card.classList.add('deal-in');
+  card.addEventListener('animationend',()=>card.classList.remove('deal-in'),{once:true});
+  sfx.advance();
+  stage.focus({preventScroll:true});
+}
+if(typeof help.showModal!=='function')help.classList.add('fallback');
+function helpOpen(){return help.hasAttribute('open')}
+let helpOpener=null;
+function openHelp(){if(helpOpen())return;helpOpener=document.activeElement;if(help.showModal)help.showModal();else help.setAttribute('open','')}
+function closeHelp(){if(help.close&&!help.classList.contains('fallback'))help.close();else{help.removeAttribute('open');stage.focus({preventScroll:true})}}
+
+nextBtn.onclick=e=>{advance();if(e.detail)e.currentTarget.blur()};
+backBtn.onclick=e=>{retreat();e.currentTarget.blur()};
+$('deal').onclick=e=>{startGame();e.currentTarget.blur()};
+$('rules').onclick=e=>{openHelp();e.currentTarget.blur()};
+$('close').onclick=e=>{closeHelp();e.currentTarget.blur()};
+$('restart').onclick=e=>{closeHelp();e.currentTarget.blur();card.classList.contains('intro-mode')?startGame():reshuffle()};
+soundBtn.onclick=e=>{sfx.setMuted(!sfx.muted);syncSound();e.currentTarget.blur()};
+function syncSound(){
+  const muted=sfx.muted;
+  $('soundIcon').setAttribute('href',muted?'#i-sound-off':'#i-sound-on');
+  soundBtn.setAttribute('aria-pressed',String(!muted));
+  soundBtn.setAttribute('title',muted?'Sound is off · press M to turn it on':'Sound is on · press M to mute');
+}
+help.addEventListener('close',()=>{const back=helpOpener&&helpOpener.focus&&helpOpener.isConnected?helpOpener:stage;back.focus({preventScroll:true});helpOpener=null});
+help.addEventListener('cancel',()=>closeHelp());
+help.addEventListener('click',e=>{const r=help.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeHelp()});
+
+const canFullscreen=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+if(!canFullscreen)fsBtn.hidden=true;
+fsBtn.onclick=e=>{
+  e.currentTarget.blur();
+  const el=document.documentElement;
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    }else{
+      const req=el.requestFullscreen||el.webkitRequestFullscreen;
+      if(!req){note('Full screen is not available in this browser');return}
+      const out=req.call(el);
+      if(out&&out.catch)out.catch(()=>note('Full screen was blocked by the browser'));
+    }
+  }catch(err){note('Full screen is not available in this browser')}
+};
+document.addEventListener('fullscreenchange',()=>{$('fullLabel').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('webkitfullscreenchange',()=>{$('fullLabel').textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'Exit full screen':'Full screen'});
+
+document.addEventListener('pointerdown',()=>sfx.unlock(),{once:true});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  sfx.unlock();
+  if(helpOpen())return;
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  if(t&&t.closest&&t.closest('button'))return;
+  const k=e.key;
+  if(k===' '||k==='Spacebar'||k==='Enter'||k==='ArrowRight'||k==='PageDown'||k==='n'||k==='N'){
+    e.preventDefault();
+    if(e.repeat)return;
+    if(card.classList.contains('intro-mode'))startGame();else advance();
+  }else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){
+    e.preventDefault();
+    if(!e.repeat)retreat();
+  }else if(k==='r'||k==='R'){
+    e.preventDefault();
+    if(!e.repeat)reshuffle();
+  }else if(k==='m'||k==='M'){
+    e.preventDefault();
+    if(!e.repeat){sfx.setMuted(!sfx.muted);syncSound()}
+  }else if(k==='?'||k==='h'||k==='H'){
+    e.preventDefault();openHelp();
+  }else if(k==='f'||k==='F'){
+    e.preventDefault();if(!e.repeat&&!fsBtn.hidden)fsBtn.click();
+  }
+});
+
+shuffle();
+syncSound();
+let seen=false;
+try{seen=localStorage.getItem(SEEN)==='1'}catch(e){}
+if(seen){render()}
+else{
+  card.classList.add('intro-mode');stage.classList.add('intro');document.body.classList.remove('playing');
+  $('intro').hidden=false;$('play').hidden=true;
+  nextBtn.disabled=true;backBtn.disabled=true;
+  $('status').innerHTML='';
+}
+</script>
+</body>
+</html>
